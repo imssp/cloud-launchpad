@@ -23,6 +23,9 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
+# Do not ignore Terraform dependency lock files
+!.terraform.lock.hcl
+
 # Ignore transient lock info files created by terraform apply
 .terraform.tfstate.lock.info
 
@@ -30,7 +33,8 @@ override.tf.json
 # !example_override.tf
 
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
-# example: *tfplan*
+tfplan
+plan.txt
 
 # Ignore CLI configuration files
 .terraformrc
@@ -42,3 +46,38 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Database backups
+backups/
+*.sql.gz
+
+# Application build output
+bin/
+build/
+dist/
+coverage/
+
+# Go
+*.test
+*.out
+vendor/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
